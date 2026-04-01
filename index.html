@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김윤경 | 기획 PD 포트폴리오</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=DM+Serif+Display:ital@0;1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0d0b;
+    --bg2: #161512;
+    --cream: #f0ebe0;
+    --gold: #c8a96e;
+    --gold-light: #e2c98a;
+    --text: #d4cfc4;
+    --muted: #7a7468;
+    --border: #2a2820;
+    --accent: #c8a96e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(14,13,11,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,169,110,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--cream);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-family: 'DM Serif Display', serif;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.9;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .award-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    background: rgba(200,169,110,0.05);
+  }
+
+  .badge span { font-size: 1rem; }
+
+  /* SECTION BASE */
+  section {
+    padding: 6rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* AWARDS */
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .award-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    background: var(--bg2);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .award-card:hover {
+    border-left-color: var(--gold-light);
+    transform: translateX(4px);
+  }
+
+  .award-year {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .award-name {
+    font-size: 1rem;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .award-role {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* CAREER */
+  .career-list { display: flex; flex-direction: column; gap: 2.5rem; }
+
+  .career-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .career-item:last-child { border-bottom: none; }
+
+  .career-meta { }
+
+  .career-company {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .career-period {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .career-role-tag {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .career-details ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .career-details li {
+    font-size: 0.9rem;
+    color: var(--text);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .career-details li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+
+  /* HIGHLIGHT PROJECT */
+  .highlight-project {
+    position: relative;
+    padding: 3rem;
+    background: var(--bg2);
+    border: 1px solid var(--gold);
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+
+  .highlight-project::before {
+    content: '★';
+    position: absolute;
+    right: 2rem; top: 1.5rem;
+    font-size: 5rem;
+    color: rgba(200,169,110,0.06);
+    font-family: serif;
+  }
+
+  .highlight-tag {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .highlight-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 2rem;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .highlight-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .meta-item { font-size: 0.82rem; color: var(--muted); }
+  .meta-item strong { color: var(--text); font-weight: 400; }
+
+  .highlight-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .role-chip {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    font-size: 0.76rem;
+    color: var(--text);
+    border-radius: 1px;
+  }
+
+  /* PROJECT LIST */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .project-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  .project-genre {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-info {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .project-award {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.8rem;
+    font-size: 0.74rem;
+    color: var(--gold);
+  }
+
+  /* SCENARIO */
+  .scenario-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .scenario-card {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    padding: 1.8rem 2rem;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    transition: border-color 0.3s;
+  }
+
+  .scenario-card:hover { border-color: var(--gold); }
+
+  .scenario-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--border);
+    line-height: 1;
+    min-width: 2rem;
+    padding-top: 0.2rem;
+  }
+
+  .scenario-type {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .scenario-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+
+  .skill-group-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-items { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .skill-item {
+    font-size: 0.88rem;
+    color: var(--text);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .skill-item::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+
+  /* CONTACT / FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 4rem;
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-info {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .footer-info a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .career-item { grid-template-columns: 1fr; gap: 1rem; }
+    .highlight-project { padding: 2rem 1.5rem; }
+    footer { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">YK</div>
+  <ul class="nav-links">
+    <li><a href="#awards">수상</a></li>
+    <li><a href="#career">경력</a></li>
+    <li><a href="#projects">프로젝트</a></li>
+    <li><a href="#scenario">시나리오</a></li>
+    <li><a href="#contact">연락처</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">기획 PD · Drama Producer</p>
+    <h1 class="hero-title">
+      기획부터 실현까지,<br>
+      드라마 프로젝트의 전 과정을<br>
+      이끄는 <em>기획 PD</em> 김윤경입니다.
+    </h1>
+    <p class="hero-desc">
+      숏폼 드라마 기획·대본 개발 6편 이상,<br>
+      KOCCA 제작지원사업 2년 연속 선정(과제책임자).<br>
+      아이디어를 대본으로, 대본을 사업으로 만드는 일을 합니다.
+    </p>
+    <div class="award-badges">
+      <div class="badge"><span>🏆</span> 2026 KOCCA 신진창작자 데뷔 제작지원 선정</div>
+      <div class="badge"><span>🏆</span> 2025 KOCCA 신진창작자 데뷔 제작지원 선정</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- AWARDS -->
+<section id="awards">
+  <p class="section-label">Awards & Grants</p>
+  <h2 class="section-title">수상 & 지원사업 이력</h2>
+  <div class="awards-grid reveal">
+    <div class="award-card">
+      <p class="award-year">2026 · KOCCA</p>
+      <p class="award-name">신진창작자 데뷔 제작지원 선정</p>
+      <p class="award-role">과제책임자</p>
+    </div>
+    <div class="award-card">
+      <p class="award-year">2025 · KOCCA</p>
+      <p class="award-name">신진창작자 데뷔 제작지원 선정</p>
+      <p class="award-role">과제책임자</p>
+    </div>
+    <div class="award-card">
+      <p class="award-year">2019 · SBS</p>
+      <p class="award-name">웹드라마 공모전 우수상</p>
+      <p class="award-role">수상</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAREER -->
+<section id="career">
+  <p class="section-label">Career</p>
+  <h2 class="section-title">경력 <span style="font-size:1rem;color:var(--muted);font-family:'Noto Sans KR';">총 3년 6개월</span></h2>
+  <div class="career-list reveal">
+    <div class="career-item">
+      <div class="career-meta">
+        <p class="career-company">스튜디오달</p>
+        <p class="career-period">2024.07 — 현재<br>1년 8개월</p>
+        <span class="career-role-tag">기획 PD</span>
+      </div>
+      <div class="career-details">
+        <ul>
+          <li>숏폼 드라마 기획안 작성 및 대본 개발·피드백 (Kanta 플랫폼)</li>
+          <li>KOCCA 신진창작자 데뷔 제작지원 사업 기획 및 선정 (2025·2026 연속, 과제책임자)</li>
+          <li>담당 작품: 전자두뇌 정과장, 레이디보스 리턴</li>
+        </ul>
+      </div>
+    </div>
+    <div class="career-item">
+      <div class="career-meta">
+        <p class="career-company">베티앤크리에이터스</p>
+        <p class="career-period">2022.03 — 2023.10<br>1년 8개월</p>
+        <span class="career-role-tag">기획 PD</span>
+      </div>
+      <div class="career-details">
+        <ul>
+          <li>숏폼 드라마 아이템 기획 및 대본 개발·피드백</li>
+          <li>담당 작품: 더게임오브데스, 눈떠보니핫걸, 애기씨부군간택뎐, 기생복수전</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Projects</p>
+  <h2 class="section-title">프로젝트</h2>
+
+  <!-- Highlight -->
+  <div class="highlight-project reveal">
+    <span class="highlight-tag">Highlight Project</span>
+    <h3 class="highlight-title">전자두뇌 정과장</h3>
+    <div class="highlight-meta">
+      <div class="meta-item"><strong>장르</strong><br>사이다 액션 히어로</div>
+      <div class="meta-item"><strong>형식</strong><br>2분 × 33회 + 70분 극장판</div>
+      <div class="meta-item"><strong>플랫폼</strong><br>Kanta</div>
+      <div class="meta-item"><strong>출연</strong><br>에이티즈 윤호, 정준하</div>
+      <div class="meta-item"><strong>공개</strong><br>2025.08.01</div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--gold);">🏆 2025 KOCCA 신진창작자 데뷔 제작지원 선정작</p>
+    <div class="highlight-roles">
+      <span class="role-chip">기획안 작성</span>
+      <span class="role-chip">대본 개발 및 피드백</span>
+      <span class="role-chip">아이템 기획</span>
+    </div>
+  </div>
+
+  <!-- Project Grid -->
+  <div class="project-grid reveal">
+    <div class="project-card">
+      <p class="project-genre">복수 · 회귀</p>
+      <p class="project-name">레이디보스 리턴</p>
+      <p class="project-info">플랫폼: Kanta &nbsp;·&nbsp; 1분~1분30초</p>
+      <p class="project-info">출연: 곽시양, 이엘리야</p>
+      <p class="project-info">역할: 기획안 작성, 대본 개발, 아이템 기획</p>
+      <p class="project-award">🏆 2026 KOCCA 선정작</p>
+    </div>
+    <div class="project-card">
+      <p class="project-genre">데스게임</p>
+      <p class="project-name">더게임오브데스</p>
+      <p class="project-info">플랫폼: Kanta &nbsp;·&nbsp; 1분~1분30초</p>
+      <p class="project-info">역할: 대본 개발 및 피드백</p>
+    </div>
+    <div class="project-card">
+      <p class="project-genre">로코</p>
+      <p class="project-name">눈떠보니핫걸</p>
+      <p class="project-info">플랫폼: Kanta &nbsp;·&nbsp; 1분~1분30초</p>
+      <p class="project-info">역할: 대본 개발 및 피드백</p>
+    </div>
+    <div class="project-card">
+      <p class="project-genre">로코 · 사극</p>
+      <p class="project-name">애기씨부군간택뎐</p>
+      <p class="project-info">플랫폼: Kanta &nbsp;·&nbsp; 1분~1분30초</p>
+      <p class="project-info">역할: 대본 개발 및 피드백</p>
+    </div>
+    <div class="project-card">
+      <p class="project-genre">복수 · 사극</p>
+      <p class="project-name">기생복수전</p>
+      <p class="project-info">플랫폼: Kanta &nbsp;·&nbsp; 1분~1분30초</p>
+      <p class="project-info">역할: 대본 개발 및 피드백</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCENARIO -->
+<section id="scenario">
+  <p class="section-label">Scenario & Original IP</p>
+  <h2 class="section-title">오리지널 시나리오</h2>
+  <div class="scenario-list reveal">
+    <div class="scenario-card">
+      <div class="scenario-num">01</div>
+      <div>
+        <p class="scenario-type">단막극</p>
+        <p class="scenario-title">한강에서 악어 잡는 법</p>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <div class="scenario-num">02</div>
+      <div>
+        <p class="scenario-type">단막극</p>
+        <p class="scenario-title">재벌집 며느리는 상남자</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Skills</p>
+  <h2 class="section-title">역량</h2>
+  <div class="skills-grid reveal">
+    <div>
+      <p class="skill-group-title">기획 · 개발</p>
+      <div class="skill-items">
+        <p class="skill-item">드라마 기획안 작성</p>
+        <p class="skill-item">대본 개발 및 작가 피드백</p>
+        <p class="skill-item">정부지원사업 기획서 작성 및 운영</p>
+        <p class="skill-item">아이템 기획 및 IP 개발</p>
+      </div>
+    </div>
+    <div>
+      <p class="skill-group-title">툴 · AI</p>
+      <div class="skill-items">
+        <p class="skill-item">미드저니 (AI 이미지 생성)</p>
+        <p class="skill-item">ChatGPT / Gemini</p>
+        <p class="skill-item">Notion (프로젝트 관리)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <p class="footer-name">Yungyeong Kim</p>
+  <div class="footer-info">
+    <p>기획 PD · 경희대학교 언론정보학과 졸업 (2020)</p>
+    <p>생년월일: 1995.06.30</p>
+    <p style="margin-top:1rem;">
+      <a href="tel:010-6415-6261">010-6415-6261</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
